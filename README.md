@@ -1,8 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## App Store / Play Store QR Redirect
 
-## Getting Started
+This project is a small Next.js site for a single QR destination URL:
 
-First, run the development server:
+- iPhone and iPad visitors are redirected to `APP_STORE_URL`
+- Android visitors are redirected to `PLAY_STORE_URL`
+- Desktop and unsupported devices see a small landing page with manual buttons
+
+## Environment variables
+
+Create a local `.env.local` or set the same variables in Vercel:
+
+```bash
+APP_STORE_URL=https://apps.apple.com/app/id123456789
+PLAY_STORE_URL=https://play.google.com/store/apps/details?id=com.example.app
+FALLBACK_URL=https://yourdomain.com
+```
+
+- `APP_STORE_URL` is required for iOS redirects
+- `PLAY_STORE_URL` is required for Android redirects
+- `FALLBACK_URL` is optional and shown on the landing page
+
+## Local development
+
+Run the development server:
 
 ```bash
 npm run dev
@@ -14,23 +34,20 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this repo to GitHub.
+2. Import the repo into Vercel.
+3. Add the environment variables from above in the Vercel project settings.
+4. Deploy.
+5. Generate a QR code for your deployed Vercel URL.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The QR code should point to your root URL, for example `https://your-project.vercel.app/`.
+
+## Notes
+
+- The redirect decision happens in `src/proxy.ts`.
+- The desktop fallback page lives in `src/app/page.tsx`.
+- If you want unsupported devices to redirect elsewhere automatically, adjust the proxy logic.
